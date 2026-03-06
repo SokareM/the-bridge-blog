@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+---
+
+<BaseLayout title="The Bridge | Science Meets Metaphysics">
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Where Science Meets the <span>Inexplicable</span></h1>
+      <p class="hero-description">Exploring peer-reviewed research on consciousness and reality.</p>
+      <a href="#articles" class="btn">Explore Research</a>
+    </div>
+  </section>
+
+  <section id="articles" class="container" style="padding: 4rem 0;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Latest Investigations</h2>
+ <div class="post-grid">
+  {posts.map((post) => (
+   <article class="research-card">
+  {post.data.heroImage && (
+    <div class="card-image">
+      <img src={post.data.heroImage} alt={post.data.title} />
+    </div>
+  )}
+  
+ <div class="card-meta">
+  <a href={`/category/${post.data.category.toLowerCase().replace(' ', '-')}`} class="category-badge">
+    {post.data.category}
+  </a>
+  <span class="evidence-tag">Peer Reviewed</span>
+</div>
+  
+  <div class="card-content">
+    <h3 class="card-title">
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+    </h3>
+    <p class="card-excerpt">{post.data.description}</p>
+  </div>
+      
+      <div class="card-footer">
+        <span class="read-time">Technical Read</span>
+        <a href={`/blog/${post.id}/`} class="read-more">Analyze Data →</a>
+      </div>
+    </article>
+  ))}
+</div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .hero {
+    height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Η ΝΕΑ ΕΙΚΟΝΑ: Digital/Space Vibe */
+    background: linear-gradient(rgba(10, 11, 15, 0.8), rgba(10, 11, 15, 0.8)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072');
+    background-size: cover;
+    background-position: center;
+    color: white;
+  }
+  .hero-title { font-size: clamp(2.5rem, 8vw, 4.5rem); text-transform: uppercase; line-height: 1; }
+  .hero-title span { color: #007ACC; } /* Science Blue */
+  .btn { background: #007ACC; color: white; padding: 1rem 2rem; text-decoration: none; font-weight: bold; }
+  
+  .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .post-card { border: 1px solid #ddd; padding: 2rem; }
+  .category-badge {
+    background: #007ACC; /* Το καθαρό Science Blue */
+    color: white !important; /* Για να μην επηρεάζεται από το χρώμα των links */
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s ease, transform 0.2s ease;
+    /* SHARP EDGES */
+    border-radius: 0 !important;
+  }
+
+  .category-badge:hover {
+    background: #005A9E; /* Λίγο πιο σκούρο μπλε στο hover */
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+
+  /* Για να μην μπερδεύεται το hover της κάρτας με το hover του badge */
+  .category-badge {
+    position: relative;
+    z-index: 2;
+  }
+</style>

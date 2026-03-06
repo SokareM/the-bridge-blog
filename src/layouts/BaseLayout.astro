@@ -1,0 +1,28 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+// Δεχόμαστε το title και το description ως props για το SEO
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: 100%;
+				/* Διασφαλίζουμε ότι το main ξεκινάει μετά το header αν είναι sticky */
+				min-height: calc(100vh - 80px); 
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<slot /> </main>
+		<Footer />
+	</body>
+</html>

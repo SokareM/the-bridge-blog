@@ -1,0 +1,128 @@
+---
+// 1. Logic & Data
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/blog', label: 'Steak Guides' },
+  { href: '/techniques', label: 'Techniques' },
+  { href: '/dry-aging', label: 'Dry Aging' },
+];
+---
+
+<header>
+  <nav class="container">
+    <a href="/" class="logo">THE <span>BUTCHER</span></a>
+    
+    <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-list">
+      <span class="sr-only">Menu</span>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+
+    <ul id="nav-list" class="nav-links">
+      {navItems.map(item => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    height: 80px;
+    background: #1A1512; /* Charcoal */
+    color: white;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid #8B0000; /* Deep Red Detail */
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: white;
+    letter-spacing: 2px;
+  }
+  .logo span { color: #8B0000; }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: #C5A059; }
+
+  /* Mobile Styles Logic */
+  .mobile-toggle { display: none; background: none; border: none; cursor: pointer; }
+
+  .hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-toggle { display: block; }
+
+    .nav-links {
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: #1A1512;
+      flex-direction: column;
+      padding: 2rem;
+      text-align: center;
+      gap: 1.5rem;
+      /* Κρυφό αρχικά */
+      transform: translateY(-150%);
+      transition: transform 0.4s ease-in-out;
+      border-bottom: 2px solid #8B0000;
+    }
+
+    /* Όταν η κλάση .expanded προστεθεί από το JS */
+    .nav-links.expanded {
+      transform: translateY(0);
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  // Client-side JavaScript για το Menu Toggle
+  const toggle = document.querySelector('.mobile-toggle');
+  const navList = document.querySelector('.nav-links');
+
+  toggle?.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', !isExpanded ? 'true' : 'false');
+    navList?.classList.toggle('expanded');
+  });
+</script>
